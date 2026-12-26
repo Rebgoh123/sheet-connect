@@ -1,0 +1,28 @@
+{
+  "name": "sheet-connect",
+  "version": "1.0.0",
+  "description": "Connects a browser app to the user's own private Google Sheet.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./SheetConnection.astro": "./src/ui/SheetConnection.astro"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "astro": ">=7",
+    "lucide": ">=1"
+  }
+}

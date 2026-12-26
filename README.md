@@ -1,0 +1,39 @@
+# sheet-connect
+
+Connects a browser app to the user's own private Google Sheet. Used by [sheetinvoice](https://github.com/Rebgoh123/sheetinvoice) and [ChaseCard](https://github.com/Rebgoh123/chasecard).
+
+It holds no keys. Each app passes in its own Google settings.
+
+## What it does
+
+- Loads Google sign-in and the Sheet chooser.
+- Sends requests to Google, with a clear error and code when one fails.
+- Refuses Sheets that are public, published, or shared with a group.
+- Remembers a sign-in for the current browser tab, for up to an hour.
+- Draws the connection bar and its panel for [Astro](https://astro.build) apps.
+
+Each app keeps its own name, colours, wording, Sheet layout, saving rules and other screens.
+
+## Use it
+
+```js
+import { GoogleSheets, chooseSheet, prepareGoogle, preparePicker, sessionStore } from 'sheet-connect';
+
+class MySheets extends GoogleSheets {
+  static messages = { busy: 'Google is busy. Your draft is safe.' }; // Optional wording
+  list() { return this.marked({ myApp: 'v1' }); }
+}
+
+const config = { clientId, apiKey, appId };
+const client = await prepareGoogle(config, token => { sheets = new MySheets(token); }, showError);
+```
+
+Call `client.requestAccessToken()` from a click. See [`src/messages.mjs`](src/messages.mjs) for the wording an app can change.
+
+For the bar, use `sheet-connect/SheetConnection.astro` and pass the app's wording. Its colours are listed at the top of [`src/ui/connection.css`](src/ui/connection.css).
+
+## Change it
+
+Requires Node.js 24+. Run `npm test`, raise the version, then tag it. Apps stay on the version they name until they are moved to the new one.
+
+[MIT license](LICENSE)
