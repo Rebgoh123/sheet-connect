@@ -1,0 +1,19 @@
+---
+// The connected Sheet's name in the header, with everything about it in one menu. Drive it with sheetMenu().
+import Icon from './Icon.astro';
+import './connection.css';
+type Props = { /** e.g. "Refresh cards" */ refresh: string };
+const { refresh } = Astro.props;
+---
+<div id="sheet-menu" class="sc-menu" hidden>
+  <button id="sheet-menu-button" class="sc-menu-button" type="button" aria-expanded="false" aria-controls="sheet-menu-list"><span class="sc-dot" aria-hidden="true"></span><span id="sheet-menu-name" class="sc-menu-name"></span><Icon name="chevron" /></button>
+  <div id="sheet-menu-list" class="sc-menu-list" role="group" aria-label="Google Sheet" hidden>
+    <p id="sheet-account" class="sc-menu-note"></p>
+    <a id="open-sheet" class="sc-menu-item" target="_blank" rel="noopener noreferrer">Open Google Sheet<Icon name="external" /></a>
+    <button id="refresh-sheet" class="sc-menu-item" type="button">{refresh}</button>
+    <slot />
+    <button id="change-sheet" class="sc-menu-item" type="button">Change Sheet</button>
+    <button id="sheet-menu-disconnect" class="sc-menu-item sc-menu-danger" type="button">Disconnect</button>
+    <p id="google-session-status" class="sc-menu-note" role="status" hidden>This browser could not remember the connection. You may need to reconnect after a refresh.</p>
+  </div>
+</div>

@@ -10,7 +10,7 @@ It holds no keys. Each app passes in its own Google settings.
 - Sends requests to Google, with a clear error and code when one fails.
 - Refuses Sheets that are public, published, or shared with a group.
 - Remembers a sign-in for the current browser tab, for up to an hour.
-- Draws the connection bar and its panel for [Astro](https://astro.build) apps.
+- Draws the screens for connecting and choosing a Sheet, and a menu for the connected one, in [Astro](https://astro.build) apps.
 
 Each app keeps its own name, colours, wording, Sheet layout, saving rules and other screens.
 
@@ -30,7 +30,12 @@ const client = await prepareGoogle(config, token => { sheets = new MySheets(toke
 
 Call `client.requestAccessToken()` from a click. See [`src/messages.mjs`](src/messages.mjs) for the wording an app can change.
 
-For the bar, use `sheet-connect/SheetConnection.astro` and pass the app's wording. Its colours are listed at the top of [`src/ui/connection.css`](src/ui/connection.css).
+For the screens:
+
+- Put `sheet-connect/SheetMenu.astro` at the end of the app's header. Run it with `sheetMenu()`, and call its `update()` whenever the connection changes.
+- Put `sheet-connect/SheetConnection.astro` below the header with the app's wording. Fill it with `showSheetChoices()`, and hide it once a Sheet is open.
+
+The app listens for clicks by ID. Set the colours listed at the top of [`src/ui/connection.css`](src/ui/connection.css).
 
 ## Change it
 

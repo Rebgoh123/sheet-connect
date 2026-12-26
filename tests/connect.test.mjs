@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { GoogleSheets, MESSAGES, requirePrivateFile, sessionStore } from '../src/index.mjs';
 
@@ -70,4 +71,12 @@ test('a session is kept for one client, marker and at most an hour', () => {
   assert.equal(store.save({ ...session, expiresAt: Date.now() - 1 }, 'client', { storage }), false);
   items.set('app-tab', '{bad'); assert.equal(store.load('client', { storage }), null); assert.equal(items.size, 0);
   assert.equal(store.load('client', { storage: { getItem() { throw new Error('blocked'); } } }), null);
+});
+
+test('every part the menu and choices use is drawn', () => {
+  const read = name => readFileSync(new URL(`../src/ui/${name}`, import.meta.url), 'utf8');
+  const drawn = read('SheetMenu.astro') + read('SheetConnection.astro');
+  const used = [...(read('menu.mjs') + read('choices.mjs')).matchAll(/\$\('([\w-]+)'\)/g)].map(match => match[1]);
+  assert.ok(used.length > 10);
+  for (const id of used) assert.equal(drawn.split(`id="${id}"`).length, 2, id);
 });

@@ -1,4 +1,4 @@
-/* An app sets these colours: --sc-surface, --sc-soft, --sc-line, --sc-muted, --sc-accent, --sc-live. */
+/* An app sets these colours: --sc-surface, --sc-soft, --sc-line, --sc-muted, --sc-accent, --sc-live, --sc-danger. */
 section.sc-connector { background:var(--sc-surface); padding:0 30px 16px; }
 .sc-connector .sc-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; padding:12px 16px; border:1px solid var(--sc-line); border-radius:7px; background:var(--sc-soft); }
 .sc-connector .sc-state { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
@@ -12,25 +12,56 @@ section.sc-connector { background:var(--sc-surface); padding:0 30px 16px; }
 .sc-connector .sc-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; }
 .sc-connector .sc-actions>button:not(.sc-connect) { min-height:44px; }
 .sc-connector .sc-panel { max-width:840px; padding:20px 16px 8px; }
-.sc-connector .sc-choice { margin-top:20px; }
-.sc-connector .sc-choice h3 { font-size:14px; margin:0 0 12px; }
-.sc-connector .sc-create,.sc-connector .sc-existing { display:flex; align-items:end; flex-wrap:wrap; gap:14px; margin-top:18px; }
-.sc-connector .sc-choice .sc-existing { margin-bottom:12px; }
-.sc-connector .sc-create>div,.sc-connector .sc-existing>div { flex:1; min-width:180px; }
-.sc-connector .sc-name { display:flex; align-items:center; gap:12px; margin-top:16px; }
-.sc-connector .sc-name svg { width:22px; height:22px; color:var(--sc-accent); }
-.sc-connector .sc-name strong { font-size:13px; font-weight:500; }
-.sc-connector .sc-name>span { margin-left:auto; }
-.sc-connector .sc-name #open-sheet { display:flex; align-items:center; gap:4px; margin-top:5px; font-size:12px; }
-.sc-connector .sc-name #open-sheet svg { width:13px; height:13px; }
+/* While choosing a Sheet, the question is the only thing to read. */
+.sc-connector:has(#sheet-setup:not([hidden])) :is(#sheet-bar,#sheet-about) { display:none; }
+.sc-connector .sc-panel:has(#sheet-setup:not([hidden])) { max-width:560px; padding:12px 0 0; }
+section.sc-connector:has(#sheet-setup:not([hidden])) { padding-bottom:4px; }
+.sc-connector .sc-setup h2 { margin:0 0 16px; font-size:20px; }
+.sc-connector .sc-setup h2:focus { outline:none; }
+.sc-connector .sc-row { display:flex; align-items:end; flex-wrap:wrap; gap:14px; margin:0; }
+.sc-connector .sc-row>div { flex:1; min-width:180px; }
+.sc-connector .sc-row:not([hidden])+.sc-more { margin-top:6px; }
+.sc-connector .sc-more { display:flex; align-items:center; flex-wrap:wrap; gap:6px 24px; font-size:13px; }
+.sc-connector .sc-panel .sc-more>* { margin:0; }
+/* Links are 36px tall to press. That height already spaces the lines, so they get no margin of their own. */
+.sc-connector .sc-panel:has(#sheet-setup:not([hidden])) :is(#choose-sheet,#new-sheet-toggle,.sheet-actions button) { min-height:36px; }
+.sc-connector .sc-panel:has(#sheet-setup:not([hidden])) .sheet-actions { margin-top:0; }
+.sc-connector .sc-panel .sc-more #new-sheet-toggle { padding:9px 0; }
+/* With only a button and a link on the line, the button needs room below it. */
+.sc-connector .sc-more:has(#new-sheet-toggle[hidden]) { padding-bottom:8px; }
+/* Naming a new Sheet needs the full width. */
+.sc-connector .sc-more details[open]:has(#new-sheet-name:not([hidden])) { flex-basis:100%; }
+.sc-connector .sc-panel .sheet-actions { align-items:center; gap:0 16px; }
+.sc-connector #sheet-setup-status { margin:0; overflow-wrap:anywhere; }
+.sc-connector .sc-panel:not(:has(#sheet-setup:not([hidden]))) #sheet-setup-status { display:none; }
+/* The connected Sheet's menu, for the app's header */
+.sc-menu { position:relative; }
+.sc-menu .sc-menu-button { display:flex; align-items:center; gap:8px; min-height:40px; padding:0 12px; border:1px solid var(--sc-line); border-radius:9px; background:var(--sc-surface); font-size:13px; opacity:1; }
+.sc-menu .sc-menu-button svg { width:15px; height:15px; flex-shrink:0; color:var(--sc-muted); }
+.sc-menu .sc-menu-button[aria-expanded=true] svg { transform:rotate(180deg); }
+.sc-menu .sc-dot { width:7px; height:7px; flex-shrink:0; border-radius:100%; background:var(--sc-muted); }
+.sc-menu [data-live=true] .sc-dot { background:var(--sc-live); }
+.sc-menu .sc-menu-name { max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sc-menu .sc-menu-list { position:absolute; top:calc(100% + 6px); right:0; z-index:20; width:250px; overflow:hidden; border:1px solid var(--sc-line); border-radius:10px; background:var(--sc-surface); box-shadow:0 8px 24px #00000021; }
+.sc-menu .sc-menu-item { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:8px 14px; border:0; border-top:1px solid var(--sc-line); border-radius:0; background:transparent; color:inherit; font-size:13px; text-align:left; text-decoration:none; }
+.sc-menu .sc-menu-item svg { width:14px; height:14px; color:var(--sc-muted); }
+.sc-menu .sc-menu-item:is(:hover,:focus-visible) { background:var(--sc-soft); }
+.sc-menu .sc-menu-item:focus-visible { outline:2px solid var(--sc-accent); outline-offset:-2px; }
+.sc-menu .sc-menu-danger { color:var(--sc-danger); }
+.sc-menu .sc-menu-note { margin:0; padding:10px 14px; color:var(--sc-muted); font-size:12px; overflow-wrap:anywhere; }
+.sc-menu .sc-menu-item+.sc-menu-note { border-top:1px solid var(--sc-line); }
 /* Phones. The app's page wrapper sets container-type:inline-size. */
 @container (max-width:480px) {
+  .sc-menu .sc-menu-button { min-height:44px; }
+  .sc-menu .sc-menu-name { max-width:120px; }
   section.sc-connector { padding:0 12px 12px; }
   .sc-connector .sc-bar { align-items:flex-start; gap:8px; padding:12px; }
   .sc-connector .sc-state { flex-basis:100%; }
   .sc-connector .sc-actions { width:100%; justify-content:space-between; gap:8px 12px; }
   .sc-connector .sc-actions>.sc-connect { font-size:12px; padding-inline:12px; }
   .sc-connector .sc-panel { padding:18px 6px 8px; }
-  .sc-connector .sc-create>div,.sc-connector .sc-existing>div { flex-basis:100%; min-width:0; }
-  .sc-connector .sc-create button,.sc-connector .sc-existing button { width:100%; }
+  .sc-connector .sc-panel:has(#sheet-setup:not([hidden])) { padding-inline:6px; }
+  .sc-connector .sc-more:has(#new-sheet-toggle[hidden]) { padding-bottom:0; }
+  .sc-connector .sc-row>div { flex-basis:100%; min-width:0; }
+  .sc-connector .sc-row button { width:100%; }
 }
