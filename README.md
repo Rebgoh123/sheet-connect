@@ -34,6 +34,7 @@ For the screens:
 
 - Put `sheet-connect/SheetMenu.astro` at the end of the app's header. Run it with `sheetMenu()`, and call its `update()` whenever the connection changes.
 - Put `sheet-connect/SheetConnection.astro` below the header with the app's wording. Fill it with `showSheetChoices()`, and hide it once a Sheet is open.
+- Open its “Connection details” pop-up with `sheetDetails().open()`. Put short news, such as “Disconnected”, in `#google-status`.
 
 The app listens for clicks by ID. Set the colours listed at the top of [`src/ui/connection.css`](src/ui/connection.css).
 

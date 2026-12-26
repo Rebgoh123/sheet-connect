@@ -73,10 +73,25 @@ test('a session is kept for one client, marker and at most an hour', () => {
   assert.equal(store.load('client', { storage: { getItem() { throw new Error('blocked'); } } }), null);
 });
 
-test('every part the menu and choices use is drawn', () => {
+test('every part the menu, choices and pop-up use is drawn', () => {
   const read = name => readFileSync(new URL(`../src/ui/${name}`, import.meta.url), 'utf8');
   const drawn = read('SheetMenu.astro') + read('SheetConnection.astro');
-  const used = [...(read('menu.mjs') + read('choices.mjs')).matchAll(/\$\('([\w-]+)'\)/g)].map(match => match[1]);
+  const used = [...(read('menu.mjs') + read('choices.mjs') + read('details.mjs')).matchAll(/\$\('([\w-]+)'\)/g)].map(match => match[1]);
   assert.ok(used.length > 10);
   for (const id of used) assert.equal(drawn.split(`id="${id}"`).length, 2, id);
+});
+
+test('the details pop-up offers Disconnect only when the app does, and closes before asking', async () => {
+  const { sheetDetails } = await import('../src/index.mjs');
+  const log = [], nodes = {};
+  const node = id => nodes[id] ??= Object.assign(new EventTarget(), { id, hidden: false, disabled: false, open: false,
+    close() { this.open = false; log.push('closed'); }, showModal() { this.open = true; }, click() { log.push(`${id} pressed`); } });
+  const details = sheetDetails({ getElementById: node });
+  node('disconnect-google').hidden = true; details.open();
+  assert.equal(node('sheet-about').open, true);
+  assert.equal(node('sheet-about-disconnect').hidden, true);
+  node('disconnect-google').hidden = false; details.open();
+  assert.equal(node('sheet-about-disconnect').hidden, false);
+  node('sheet-about-disconnect').dispatchEvent(new Event('click'));
+  assert.deepEqual(log, ['closed', 'disconnect-google pressed']);
 });

@@ -1,6 +1,6 @@
 ---
-import { ChevronDown, ExternalLink, Sheet } from 'lucide';
-const icons = { chevron: ChevronDown, external: ExternalLink, sheet: Sheet };
+import { ChevronDown, ExternalLink, Sheet, X } from 'lucide';
+const icons = { chevron: ChevronDown, close: X, external: ExternalLink, sheet: Sheet };
 type Props = { name: keyof typeof icons };
 const { name } = Astro.props;
 ---

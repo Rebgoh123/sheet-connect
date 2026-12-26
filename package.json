@@ -1,6 +1,6 @@
 {
   "name": "sheet-connect",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Connects a browser app to the user's own private Google Sheet.",
   "private": true,
   "type": "module",
