@@ -32,7 +32,10 @@ section.sc-connector:has(#sheet-setup:not([hidden])) { padding-bottom:4px; }
 /* Naming a new Sheet needs the full width. */
 .sc-connector .sc-more details[open]:has(#new-sheet-name:not([hidden])) { flex-basis:100%; }
 .sc-connector .sc-panel .sheet-actions { align-items:center; gap:0 16px; }
+/* The header's menu and the pop-up offer Disconnect. This one only carries it out. */
+.sc-connector #disconnect-google { display:none; }
 .sc-connector #sheet-setup-status { margin:0; overflow-wrap:anywhere; }
+.sc-connector #sheet-setup-status:empty { display:none; }
 /* News about the connection. It takes no room when there is none. */
 .sc-connector #google-status { margin-top:3px; color:var(--sc-muted); font-size:12px; overflow-wrap:anywhere; }
 .sc-connector #google-status:empty { display:none; }
@@ -54,6 +57,10 @@ section.sc-connector:has(#sheet-setup:not([hidden])) { padding-bottom:4px; }
 .sc-menu [data-live=true] .sc-dot { background:var(--sc-live); }
 .sc-menu .sc-menu-name { max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sc-menu .sc-menu-list { position:absolute; top:calc(100% + 6px); right:0; z-index:20; width:250px; overflow:hidden; border:1px solid var(--sc-line); border-radius:10px; background:var(--sc-surface); box-shadow:0 8px 24px #00000021; }
+.sc-menu[data-choosing=true] .sc-menu-name { max-width:240px; }
+.sc-menu[data-choosing=true] :is(.sc-dot,#sheet-account,.sc-menu-item:not(.sc-menu-danger)) { display:none; }
+.sc-menu[data-choosing=true] .sc-menu-list { width:180px; }
+.sc-menu[data-choosing=true] .sc-menu-item { border-top:0; }
 .sc-menu .sc-menu-item { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:44px; padding:8px 14px; border:0; border-top:1px solid var(--sc-line); border-radius:0; background:transparent; color:inherit; font-size:13px; text-align:left; text-decoration:none; }
 .sc-menu .sc-menu-item svg { width:14px; height:14px; color:var(--sc-muted); }
 .sc-menu .sc-menu-item:is(:hover,:focus-visible) { background:var(--sc-soft); }
@@ -65,6 +72,11 @@ section.sc-connector:has(#sheet-setup:not([hidden])) { padding-bottom:4px; }
 @container (max-width:480px) {
   .sc-menu .sc-menu-button { min-height:44px; }
   .sc-menu .sc-menu-name { max-width:120px; }
+  /* A long email is cut off here, so the menu repeats it in full. */
+  .sc-menu[data-choosing=true] .sc-menu-name { max-width:120px; }
+  .sc-menu[data-choosing=true] #sheet-account { display:block; }
+  .sc-menu[data-choosing=true] .sc-menu-list { width:230px; }
+  .sc-menu[data-choosing=true] .sc-menu-item { border-top:1px solid var(--sc-line); }
   section.sc-connector { padding:0 12px 12px; }
   .sc-connector .sc-bar { align-items:flex-start; gap:8px; padding:12px; }
   .sc-connector .sc-state { flex-basis:100%; }

@@ -95,3 +95,20 @@ test('the details pop-up offers Disconnect only when the app does, and closes be
   node('sheet-about-disconnect').dispatchEvent(new Event('click'));
   assert.deepEqual(log, ['closed', 'disconnect-google pressed']);
 });
+
+test('the menu shows the account until a Sheet is open, then the Sheet', async () => {
+  const { sheetMenu } = await import('../src/index.mjs');
+  const nodes = {}, node = id => nodes[id] ??= Object.assign(new EventTarget(), { id, dataset: {}, attributes: {}, disabled: false,
+    setAttribute(name, value) { this.attributes[name] = value; }, removeAttribute(name) { delete this.attributes[name]; }, querySelectorAll: () => [] });
+  const menu = sheetMenu({ getElementById: node, addEventListener() {} });
+  menu.update({ shown: true, account: 'me@example.com', choosing: true });
+  assert.equal(node('sheet-menu-name').textContent, 'me@example.com');
+  assert.equal(node('sheet-menu').dataset.choosing, 'true');
+  assert.equal(node('sheet-menu-button').disabled, false); assert.equal(node('sheet-menu-disconnect').disabled, false);
+  menu.update({ shown: true, account: 'me@example.com', choosing: true, busy: true });
+  assert.equal(node('sheet-menu-disconnect').disabled, true);
+  menu.update({ shown: true, account: 'me@example.com', sheet: { id: 'abc', name: 'My Sheet' } });
+  assert.equal(node('sheet-menu-name').textContent, 'My Sheet'); assert.equal(node('sheet-menu').dataset.choosing, 'false');
+  menu.update({ shown: true });
+  assert.equal(node('sheet-menu-name').textContent, 'Working…'); assert.equal(node('sheet-menu-button').disabled, true);
+});

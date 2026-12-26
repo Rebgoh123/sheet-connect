@@ -3,7 +3,7 @@
  * Someone new gets one button that creates a Sheet. Someone with Sheets picks one, and can still create another.
  * Pass `current` (the open Sheet's ID) when changing Sheet, so only the others are offered.
  */
-export function showSheetChoices({ files, account, current = null }, root = document) {
+export function showSheetChoices({ files, current = null }, root = document) {
   const $ = id => root.getElementById(id), select = $('existing-sheet');
   const others = files.filter(file => file.id !== current), has = others.length > 0, named = has || !!current;
   select.replaceChildren(select.options[0], ...others.map(file => new Option(file.name, file.id)));
@@ -16,6 +16,6 @@ export function showSheetChoices({ files, account, current = null }, root = docu
   if (!named) $('sheet-name').value = $('sheet-name').defaultValue;
   $('create-sheet').classList.toggle($('create-sheet').dataset.primary, !has);
   $('choose-sheet-hint').hidden = has;
-  $('sheet-setup-status').textContent = `Signed in as ${account}`;
+  $('sheet-setup-status').textContent = '';
   $('sheet-setup').hidden = false;
 }

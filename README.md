@@ -32,7 +32,7 @@ Call `client.requestAccessToken()` from a click. See [`src/messages.mjs`](src/me
 
 For the screens:
 
-- Put `sheet-connect/SheetMenu.astro` at the end of the app's header. Run it with `sheetMenu()`, and call its `update()` whenever the connection changes.
+- Put `sheet-connect/SheetMenu.astro` at the end of the app's header. Run it with `sheetMenu()`, and call its `update()` whenever the connection changes. Pass `choosing: true` while someone is signed in with no Sheet yet: it then shows their account and Disconnect.
 - Put `sheet-connect/SheetConnection.astro` below the header with the app's wording. Fill it with `showSheetChoices()`, and hide it once a Sheet is open.
 - Open its “Connection details” pop-up with `sheetDetails().open()`. Put short news, such as “Disconnected”, in `#google-status`.
 
